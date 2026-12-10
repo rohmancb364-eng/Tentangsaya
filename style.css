@@ -1,0 +1,548 @@
+/* =========================================
+   ABOUT ME - MUHAMAD AEP SAEPUROHMAN
+   Minimalist + Modern Editorial
+   ========================================= */
+
+:root {
+  --white: #ffffff;
+  --black: #111111;
+  --text: #292929;
+  --gray: #777777;
+  --line: #e8e8e8;
+  --blue: #3978b9;
+  --blue-light: #eaf3fc;
+  --radius: 20px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--white);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 14px;
+  z-index: 100;
+  width: min(760px, 92%);
+  margin: 14px auto 0;
+  padding: 10px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 27px;
+
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.navbar a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: var(--blue);
+}
+
+/* GENERAL SECTION */
+section {
+  padding: 85px 0;
+  scroll-margin-top: 85px;
+}
+
+.section-heading {
+  text-align: center;
+  margin: 0 auto 35px;
+  max-width: 680px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.section-heading p {
+  margin-top: 10px;
+  color: var(--gray);
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  padding: 65px 0;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.7rem);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 15px 0 20px;
+  color: var(--black);
+}
+
+.hero-copy p {
+  max-width: 540px;
+  color: #555;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  margin-left: auto;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+/* TENTANG SAYA */
+.about-card {
+  max-width: 850px;
+  margin: auto;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.about-card p + p {
+  margin-top: 13px;
+}
+
+/* GALLERY DAN PLAYLIST */
+.slider-wrap {
+  position: relative;
+}
+
+.horizontal-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 30%;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 5px 2px 15px;
+}
+
+.horizontal-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* GALLERY CARD */
+.gallery-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+  scroll-snap-align: start;
+  transition: 0.3s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.gallery-card p {
+  padding: 13px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* SLIDER BUTTON */
+.slider-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.round-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--black);
+  transition: 0.3s;
+}
+
+.round-btn:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+/* PLAYLIST */
+.song-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+  scroll-snap-align: start;
+  transition: 0.3s;
+}
+
+.song-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.album-art {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.album-art span {
+  font-size: 2.5rem;
+}
+
+/* GAMBAR COVER LAGU */
+.album-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.song-card h3 {
+  text-align: center;
+  font-size: 1rem;
+}
+
+.song-card .owner {
+  text-align: center;
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.play-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+  background: white;
+  color: var(--blue);
+  transition: 0.3s;
+}
+
+.play-btn:hover {
+  background: var(--blue);
+  color: white;
+}
+
+.audio-note {
+  color: var(--gray);
+  font-size: 0.76rem;
+}
+
+/* KOMENTAR */
+.comment-box {
+  width: min(700px, 100%);
+  margin: auto;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #dddddd;
+  border-radius: 11px;
+  outline: none;
+  background: white;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(57,120,185,0.1);
+}
+
+.form-group textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+.send-btn {
+  padding: 12px 24px;
+  border: 1px solid var(--blue);
+  border-radius: 50px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.send-btn:hover {
+  background: #2d649d;
+}
+
+.form-note {
+  margin-top: 12px;
+  color: var(--gray);
+  font-size: 0.82rem;
+}
+
+/* FOOTER */
+footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+  color: var(--gray);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+
+  .horizontal-grid {
+    grid-auto-columns: 38%;
+  }
+}
+
+/* HP */
+@media (max-width: 600px) {
+  .container {
+    width: 92%;
+  }
+
+  .navbar {
+    top: 8px;
+    width: 94%;
+    margin-top: 8px;
+    padding: 8px 10px;
+    gap: 5px 14px;
+  }
+
+  .navbar a {
+    font-size: 0.73rem;
+  }
+
+  section {
+    padding: 58px 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 58px 0 48px;
+  }
+
+  /* TETAP DUA KOLOM DI HP */
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 12px;
+  }
+
+  .eyebrow {
+    font-size: 0.58rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.2rem, 5.4vw, 2rem);
+    line-height: 1.12;
+    letter-spacing: -0.8px;
+    margin: 9px 0 10px;
+  }
+
+  .hero-copy p {
+    font-size: clamp(0.68rem, 2.8vw, 0.84rem);
+    line-height: 1.5;
+  }
+
+  .profile-photo {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    border-radius: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.75rem;
+  }
+
+  .section-heading p {
+    font-size: 0.88rem;
+  }
+
+  .about-card {
+    padding: 21px;
+    font-size: 0.92rem;
+  }
+
+  .horizontal-grid {
+    grid-auto-columns: 72%;
+    gap: 13px;
+  }
+
+  .song-card {
+    padding: 13px;
+  }
+
+  .round-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .comment-box {
+    padding: 21px;
+  }
+
+  .send-btn {
+    width: 100%;
+  }
+}
+
+/* HP KECIL */
+@media (max-width: 360px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 9px;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.15rem;
+  }
+
+  .hero-copy p {
+    font-size: 0.66rem;
+  }
+
+  .eyebrow {
+    font-size: 0.52rem;
+  }
+
+  .navbar {
+    gap: 4px 10px;
+  }
+
+  .navbar a {
+    font-size: 0.68rem;
+  }
+}
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
