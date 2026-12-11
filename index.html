@@ -150,21 +150,50 @@
 
       /* GALLERY DAN PLAYLIST */
       .horizontal-grid {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(0, 78%);
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 16px;
 
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-      }
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 
-      .horizontal-grid > * {
-        scroll-snap-align: start;
-        min-width: 0;
-      }
+  scrollbar-width: none;
+}
+
+.horizontal-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* UKURAN KARTU GALLERY */
+.gallery-card {
+  flex: 0 0 88% !important;
+  width: 88% !important;
+  max-width: none !important;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+/* UKURAN KARTU PLAYLIST */
+.song-card {
+  flex: 0 0 88% !important;
+  width: 88% !important;
+  max-width: none !important;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+/* GAMBAR GALLERY */
+.gallery-card img {
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
 
       /* FORM KOMENTAR */
       .comment-box {
