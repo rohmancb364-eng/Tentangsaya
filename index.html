@@ -1,123 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Website pribadi Muhamad Aep Saepurohman.">
+
   <title>About Me | Muhamad Aep Saepurohman</title>
-  <style>
-    :root {
-      --white: #fff;
-      --black: #111;
-      --gray: #777;
-      --line: #dedede;
-      --soft: #f7f7f7;
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--white);
-      color: var(--black);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-    .container { width: min(1100px, 90%); margin: auto; }
-    .navbar {
-      position: sticky; top: 14px; z-index: 10;
-      width: min(720px, 92%); margin: 14px auto 0;
-      padding: 10px 18px; border: 1px solid var(--line);
-      border-radius: 999px; background: rgba(255,255,255,.96);
-      display: flex; justify-content: center; gap: 25px;
-      box-shadow: 0 5px 22px rgba(0,0,0,.04);
-    }
-    .navbar a { font-size: .88rem; font-weight: 600; }
-    .navbar a:hover { text-decoration: underline; }
-    section { padding: 85px 0; scroll-margin-top: 80px; }
-    .hero { min-height: 78vh; display: flex; align-items: center; padding-top: 55px; }
-    .hero-inner { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 55px; }
-    .eyebrow { color: var(--gray); letter-spacing: 3px; font-size: .78rem; text-transform: uppercase; }
-    h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.05; margin: 14px 0 20px; letter-spacing: -2px; }
-    .hero-copy p { max-width: 540px; color: #444; }
-    .profile-photo {
-      width: 100%; max-width: 330px; aspect-ratio: 4 / 5;
-      object-fit: cover; display: block; margin-left: auto;
-      border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--soft);
-    }
-    .section-heading { margin-bottom: 28px; text-align: center; }
-    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; }
-    .section-heading p { color: var(--gray); margin-top: 8px; }
-    .about-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; text-align: left; }
-    .about-card p + p { margin-top: 12px; }
-    .slider-wrap { position: relative; }
-    .horizontal-grid {
-      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 30%);
-      grid-auto-columns: 30%; gap: 18px; overflow-x: auto;
-      scroll-snap-type: x mandatory; scrollbar-width: none; padding: 3px 2px 12px;
-    }
-    .horizontal-grid::-webkit-scrollbar { display: none; }
-    .gallery-card { scroll-snap-align: start; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-    .gallery-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--soft); }
-    .gallery-card p { padding: 12px 14px; font-size: .9rem; text-align: center; }
-    .slider-controls { display: flex; justify-content: flex-end; gap: 9px; margin-top: 15px; }
-    .round-btn {
-      width: 42px; height: 42px; border: 1px solid var(--black);
-      border-radius: 50%; background: var(--white); color: var(--black);
-    }
-    .round-btn:hover, .send-btn:hover { background: var(--black); color: var(--white); }
-    .song-card {
-      scroll-snap-align: start; border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 17px; min-width: 0;
-    }
-    .album-art {
-      width: 100%; aspect-ratio: 1 / 1; border: 1px solid var(--line);
-      background: var(--soft); border-radius: 12px; display: grid; place-items: center;
-      margin-bottom: 14px;
-    }
-    .album-art span { font-size: 2rem; }
-    .song-card h3 { font-size: 1rem; margin-bottom: 2px; text-align: center; }
-    .song-card .owner { color: var(--gray); font-size: .85rem; text-align: center; }
-    .audio-controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 13px; }
-    .play-btn { border: 1px solid var(--black); background: var(--white); border-radius: 50%; width: 38px; height: 38px; }
-    .play-btn:hover { background: var(--black); color: var(--white); }
-    .audio-note { color: var(--gray); font-size: .75rem; }
-    .comment-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; max-width: 700px; }
-    .form-group { margin-bottom: 17px; }
-    label { display: block; font-weight: 600; margin-bottom: 7px; font-size: .9rem; }
-    input, textarea {
-      width: 100%; border: 1px solid #cfcfcf; border-radius: 10px;
-      padding: 13px 14px; background: var(--white); color: var(--black);
-      outline: none;
-    }
-    input:focus, textarea:focus { border-color: var(--black); }
-    textarea { min-height: 130px; resize: vertical; }
-    .send-btn { padding: 12px 22px; border: 1px solid var(--black); border-radius: 999px; background: var(--white); color: var(--black); font-weight: 700; }
-    .form-note { color: var(--gray); font-size: .82rem; margin-top: 12px; }
-    footer { border-top: 1px solid var(--line); padding: 25px 0; text-align: center; color: var(--gray); font-size: .85rem; }
-    @media (max-width: 700px) {
-      .navbar { gap: 14px; padding: 10px 12px; flex-wrap: wrap; }
-      .navbar a { font-size: .75rem; }
-      .hero { min-height: auto; padding: 65px 0 35px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 28px; }
-      .profile-photo { margin: 0; max-width: 260px; }
-      section { padding: 60px 0; }
-      .horizontal-grid { grid-auto-columns: 78%; }
-      .about-card, .comment-box { padding: 21px; }
-    }
-  </style>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>About Me</title>
-
-    <link rel="stylesheet" href="./style.css">
+  <!-- CSS EKSTERNAL -->
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
+
+  <!-- NAVBAR -->
   <nav class="navbar" aria-label="Navigasi utama">
     <a href="#beranda">Beranda</a>
     <a href="#tentang">Tentang</a>
@@ -127,217 +24,442 @@
   </nav>
 
   <main>
+
     <!-- 1. BERANDA / HERO -->
     <section class="hero" id="beranda">
       <div class="container hero-inner">
+
         <div class="hero-copy">
           <span class="eyebrow">Selamat datang di website saya</span>
-          <h1>Halo, saya<br>MUHAMAD AEP SAEPUROHMAN</h1>
-          <p>Pelajar yang memiliki semangat belajar dan berkembang. Saya senang mencoba hal baru, menambah pengalaman, dan terus mengembangkan potensi diri.</p>
+
+          <h1>
+            Halo, saya<br>
+            MUHAMAD AEP SAEPUROHMAN
+          </h1>
+
+          <p>
+            Pelajar yang memiliki semangat belajar dan berkembang.
+            Saya senang mencoba hal baru, menambah pengalaman,
+            dan terus mengembangkan potensi diri.
+          </p>
         </div>
-        <!-- Ganti images/foto-profil.jpg dengan lokasi foto profil milikmu -->
-        <img class="profile-photo" src="images/foto-profil.jpg" alt="Foto profil Muhamad Aep Saepurohman"
-             onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;profile-photo&quot; style=&quot;display:grid;place-items:center;color:#777;text-align:center;padding:20px&quot;>Letakkan foto kamu di<br><b>images/foto-profil.jpg</b></div>')">
+
+        <!-- FOTO PROFIL -->
+        <img
+          class="profile-photo"
+          src="images/foto-profil.jpg"
+          alt="Foto profil Muhamad Aep Saepurohman"
+          onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<div class=&quot;profile-photo&quot; style=&quot;display:grid;place-items:center;color:#777;text-align:center;padding:20px&quot;>Letakkan foto kamu di<br><b>images/foto-profil.jpg</b></div>')"
+        >
+
       </div>
     </section>
+
 
     <!-- 2. TENTANG SAYA -->
     <section id="tentang">
       <div class="container">
+
         <div class="section-heading">
           <h2>Tentang Saya</h2>
           <p>Sedikit cerita tentang diri saya.</p>
         </div>
+
         <div class="about-card">
-          <p>Perkenalkan, nama saya Muhamad Aep Saepurohman. Saya adalah seorang pelajar yang sedang terus belajar, berkembang, dan mencari pengalaman baru.</p>
-          <p>Saya memiliki ketertarikan untuk mempelajari berbagai hal, mencoba tantangan, serta meningkatkan kemampuan diri. Bagi saya, setiap pengalaman adalah kesempatan untuk menjadi lebih baik.</p>
-          <p>Website ini saya buat sebagai tempat untuk memperkenalkan diri, membagikan dokumentasi, dan menampilkan hal-hal yang saya sukai.</p>
-          <!-- Silakan ubah seluruh isi bagian Tentang Saya sesuai keinginanmu. -->
+          <p>
+            Perkenalkan, nama saya Muhamad Aep Saepurohman.
+            Saya adalah seorang pelajar yang sedang terus belajar,
+            berkembang, dan mencari pengalaman baru.
+          </p>
+
+          <p>
+            Saya memiliki ketertarikan untuk mempelajari berbagai hal,
+            mencoba tantangan, serta meningkatkan kemampuan diri.
+            Bagi saya, setiap pengalaman adalah kesempatan untuk
+            menjadi lebih baik.
+          </p>
+
+          <p>
+            Website ini saya buat sebagai tempat untuk memperkenalkan
+            diri, membagikan dokumentasi, dan menampilkan hal-hal
+            yang saya sukai.
+          </p>
         </div>
+
       </div>
     </section>
+
 
     <!-- 3. GALLERY -->
     <section id="gallery">
       <div class="container">
+
         <div class="section-heading">
           <h2>Gallery Saya</h2>
           <p>Beberapa momen dan dokumentasi pilihan saya.</p>
         </div>
+
         <div class="slider-wrap">
+
           <div class="horizontal-grid" id="galleryTrack">
-            <!-- Ganti sumber gambar dengan foto milikmu -->
-            <article class="gallery-card"><img src="images/gallery-1.jpg" alt="Foto gallery 1"><p>My Family</p></article>
-            <article class="gallery-card"><img src="images/gallery-2.jpg" alt="Foto gallery 2"><p>Thulabul Ilm'</p></article>
-            <article class="gallery-card"><img src="images/gallery-3.jpg" alt="Foto gallery 3"><p>Graduation</p></article>
-            <article class="gallery-card"><img src="images/gallery-4.jpg" alt="Foto gallery 4"><p>Ngopi</p></article>
-            <article class="gallery-card"><img src="images/gallery-5.jpg" alt="Foto gallery 5"><p>Mendaki With Family</p></article>
+
+            <article class="gallery-card">
+              <img src="images/gallery-1.jpg" alt="Foto gallery 1">
+              <p>My Family</p>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/gallery-2.jpg" alt="Foto gallery 2">
+              <p>Thulabul Ilm'</p>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/gallery-3.jpg" alt="Foto gallery 3">
+              <p>Graduation</p>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/gallery-4.jpg" alt="Foto gallery 4">
+              <p>Ngopi</p>
+            </article>
+
+            <article class="gallery-card">
+              <img src="images/gallery-5.jpg" alt="Foto gallery 5">
+              <p>Mendaki With Family</p>
+            </article>
+
           </div>
+
+          <!-- TOMBOL GESER GALLERY -->
           <div class="slider-controls">
-            <button class="round-btn" type="button" aria-label="Geser gallery ke kiri" data-scroll="galleryTrack" data-direction="-1">←</button>
-            <button class="round-btn" type="button" aria-label="Geser gallery ke kanan" data-scroll="galleryTrack" data-direction="1">→</button>
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Geser gallery ke kiri"
+              data-scroll="galleryTrack"
+              data-direction="-1"
+            >←</button>
+
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Geser gallery ke kanan"
+              data-scroll="galleryTrack"
+              data-direction="1"
+            >→</button>
           </div>
+
         </div>
       </div>
     </section>
 
-    
-<!-- 4. PLAYLIST LAGU -->
-<section id="playlist">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Playlist Lagu Saya</h2>
-      <p>Lagu-lagu pilihan yang sedang saya sukai.</p>
-    </div>
 
-    <div class="slider-wrap">
-      <div class="horizontal-grid" id="playlistTrack">
+    <!-- 4. PLAYLIST LAGU -->
+    <section id="playlist">
+      <div class="container">
 
-        <!-- LAGU 1 -->
-        <article class="song-card">
-          <div class="album-art">
-            <img src="images/cover-lagu-1.jpg" alt="Cover Lagu 1">
-          </div>
-          <h3>Montains Of Friendship</h3>
-          <p class="owner">Muhammad Al Muqit</p>
-          <div class="audio-controls">
-            <button class="play-btn" type="button" aria-label="Putar atau jeda lagu">▶</button>
-            <span class="audio-note">Putar / jeda</span>
-          </div>
-          <audio preload="none" src="audio/lagu-1.mp3"></audio>
-        </article>
+        <div class="section-heading">
+          <h2>Playlist Lagu Saya</h2>
+          <p>Lagu-lagu pilihan yang sedang saya sukai.</p>
+        </div>
 
-        <!-- LAGU 2 -->
-        <article class="song-card">
-          <div class="album-art">
-            <img src="images/cover-lagu-2.jpg" alt="Cover Lagu 2">
-          </div>
-          <h3>Thalib Al Ilm</h3>
-          <p class="owner">Ahmed Bukhatir</p>
-          <div class="audio-controls">
-            <button class="play-btn" type="button" aria-label="Putar atau jeda lagu">▶</button>
-            <span class="audio-note">Putar / jeda</span>
-          </div>
-          <audio preload="none" src="audio/lagu-2.mp3"></audio>
-        </article>
+        <div class="slider-wrap">
 
-        <!-- LAGU 3 -->
-        <article class="song-card">
-          <div class="album-art">
-            <img src="images/cover-lagu-3.jpg" alt="Cover Lagu 3">
-          </div>
-          <h3>Tabalagh Bellqaleel</h3>
-          <p class="owner">Osama Al Safi</p>
-          <div class="audio-controls">
-            <button class="play-btn" type="button" aria-label="Putar atau jeda lagu">▶</button>
-            <span class="audio-note">Putar / jeda</span>
-          </div>
-          <audio preload="none" src="audio/lagu-3.mp3"></audio>
-        </article>
+          <div class="horizontal-grid" id="playlistTrack">
 
-        <!-- LAGU 4 -->
-        <article class="song-card">
-          <div class="album-art">
-            <img src="images/cover-lagu-4.jpg" alt="Cover Lagu 4">
-          </div>
-          <h3>Fiyya Hubbun</h3>
-          <p class="owner">Abdullah Aljarallah bersama Ahmad Alnufais</p>
-          <div class="audio-controls">
-            <button class="play-btn" type="button" aria-label="Putar atau jeda lagu">▶</button>
-            <span class="audio-note">Putar / jeda</span>
-          </div>
-          <audio preload="none" src="audio/lagu-4.mp3"></audio>
-        </article>
+            <!-- LAGU 1 -->
+            <article class="song-card">
 
+              <div class="album-art">
+                <img src="images/cover-lagu-1.jpg" alt="Cover Lagu 1">
+              </div>
+
+              <h3>Montains Of Friendship</h3>
+              <p class="owner">Muhammad Al Muqit</p>
+
+              <div class="audio-controls">
+                <button
+                  class="play-btn"
+                  type="button"
+                  aria-label="Putar atau jeda lagu"
+                >▶</button>
+
+                <span class="audio-note">Putar / jeda</span>
+              </div>
+
+              <audio preload="none" src="audio/lagu-1.mp3"></audio>
+
+            </article>
+
+
+            <!-- LAGU 2 -->
+            <article class="song-card">
+
+              <div class="album-art">
+                <img src="images/cover-lagu-2.jpg" alt="Cover Lagu 2">
+              </div>
+
+              <h3>Thalib Al Ilm</h3>
+              <p class="owner">Ahmed Bukhatir</p>
+
+              <div class="audio-controls">
+                <button
+                  class="play-btn"
+                  type="button"
+                  aria-label="Putar atau jeda lagu"
+                >▶</button>
+
+                <span class="audio-note">Putar / jeda</span>
+              </div>
+
+              <audio preload="none" src="audio/lagu-2.mp3"></audio>
+
+            </article>
+
+
+            <!-- LAGU 3 -->
+            <article class="song-card">
+
+              <div class="album-art">
+                <img src="images/cover-lagu-3.jpg" alt="Cover Lagu 3">
+              </div>
+
+              <h3>Tabalagh Bellqaleel</h3>
+              <p class="owner">Osama Al Safi</p>
+
+              <div class="audio-controls">
+                <button
+                  class="play-btn"
+                  type="button"
+                  aria-label="Putar atau jeda lagu"
+                >▶</button>
+
+                <span class="audio-note">Putar / jeda</span>
+              </div>
+
+              <audio preload="none" src="audio/lagu-3.mp3"></audio>
+
+            </article>
+
+
+            <!-- LAGU 4 -->
+            <article class="song-card">
+
+              <div class="album-art">
+                <img src="images/cover-lagu-4.jpg" alt="Cover Lagu 4">
+              </div>
+
+              <h3>Fiyya Hubbun</h3>
+              <p class="owner">Abdullah Aljarallah bersama Ahmad Alnufais</p>
+
+              <div class="audio-controls">
+                <button
+                  class="play-btn"
+                  type="button"
+                  aria-label="Putar atau jeda lagu"
+                >▶</button>
+
+                <span class="audio-note">Putar / jeda</span>
+              </div>
+
+              <audio preload="none" src="audio/lagu-4.mp3"></audio>
+
+            </article>
+
+          </div>
+
+          <!-- TOMBOL GESER PLAYLIST -->
+          <div class="slider-controls">
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Geser playlist ke kiri"
+              data-scroll="playlistTrack"
+              data-direction="-1"
+            >←</button>
+
+            <button
+              class="round-btn"
+              type="button"
+              aria-label="Geser playlist ke kanan"
+              data-scroll="playlistTrack"
+              data-direction="1"
+            >→</button>
+          </div>
+
+        </div>
       </div>
-
-      <div class="slider-controls">
-        <button class="round-btn" type="button" aria-label="Geser playlist ke kiri" data-scroll="playlistTrack" data-direction="-1">←</button>
-        <button class="round-btn" type="button" aria-label="Geser playlist ke kanan" data-scroll="playlistTrack" data-direction="1">→</button>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
 
     <!-- 5. FORM KOMENTAR -->
     <section id="komentar">
       <div class="container">
+
         <div class="section-heading">
           <h2>Kirim Komentar</h2>
-          <p>Punya pesan atau saran? Silakan kirim melalui formulir berikut.</p>
+          <p>
+            Punya pesan atau saran? Silakan kirim melalui
+            formulir berikut.
+          </p>
         </div>
+
         <form class="comment-box" id="commentForm">
+
           <div class="form-group">
             <label for="nama">Nama</label>
-            <input id="nama" name="nama" type="text" placeholder="Masukkan nama kamu" required>
+            <input
+              id="nama"
+              name="nama"
+              type="text"
+              placeholder="Masukkan nama kamu"
+              required
+            >
           </div>
+
           <div class="form-group">
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="nama@email.com" required>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="nama@email.com"
+              required
+            >
           </div>
+
           <div class="form-group">
             <label for="pesan">Komentar</label>
-            <textarea id="pesan" name="pesan" placeholder="Tulis komentar kamu di sini..." required></textarea>
+            <textarea
+              id="pesan"
+              name="pesan"
+              placeholder="Tulis komentar kamu di sini..."
+              required
+            ></textarea>
           </div>
-          <button class="send-btn" type="submit">Kirim Komentar</button>
-          <p class="form-note">Tombol ini akan membuka aplikasi email di perangkat pengunjung untuk mengirim pesan.</p>
+
+          <button class="send-btn" type="submit">
+            Kirim Komentar
+          </button>
+
+          <p class="form-note">
+            Tombol ini akan membuka aplikasi email di perangkat
+            pengunjung untuk mengirim pesan.
+          </p>
+
         </form>
       </div>
     </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer>
-    <div class="container">© 2026 Muhamad Aep Saepurohman. Dibuat dengan sepenuh hati.</div>
+    <div class="container">
+      © 2026 Muhamad Aep Saepurohman. Dibuat dengan sepenuh hati.
+    </div>
   </footer>
 
+
+  <!-- JAVASCRIPT -->
   <script>
-    // Tombol geser untuk gallery dan playlist.
+
+    // TOMBOL GESER GALLERY DAN PLAYLIST
     document.querySelectorAll("[data-scroll]").forEach(button => {
       button.addEventListener("click", () => {
+
         const track = document.getElementById(button.dataset.scroll);
-        track.scrollBy({ left: Number(button.dataset.direction) * track.clientWidth * 0.8, behavior: "smooth" });
+
+        track.scrollBy({
+          left: Number(button.dataset.direction) * track.clientWidth * 0.8,
+          behavior: "smooth"
+        });
+
       });
     });
 
-    // Pemutar audio: hanya satu lagu yang diputar pada satu waktu.
+
+    // PEMUTAR AUDIO
+    // Hanya satu lagu yang dapat diputar pada satu waktu.
     document.querySelectorAll(".song-card").forEach(card => {
+
       const audio = card.querySelector("audio");
       const button = card.querySelector(".play-btn");
+
       button.addEventListener("click", async () => {
+
         if (audio.paused) {
+
+          // Hentikan lagu lainnya.
           document.querySelectorAll(".song-card audio").forEach(other => {
+
             if (other !== audio) {
               other.pause();
-              other.closest(".song-card").querySelector(".play-btn").textContent = "▶";
+
+              other.closest(".song-card")
+                .querySelector(".play-btn")
+                .textContent = "▶";
             }
+
           });
+
           try {
+
             await audio.play();
             button.textContent = "Ⅱ";
+
           } catch (error) {
-            alert("Audio belum bisa diputar. Periksa apakah file lagu tersedia di folder audio.");
+
+            alert(
+              "Audio belum bisa diputar. Periksa apakah file lagu tersedia di folder audio."
+            );
+
           }
+
         } else {
+
           audio.pause();
           button.textContent = "▶";
+
         }
+
       });
-      audio.addEventListener("ended", () => button.textContent = "▶");
+
+      // Kembalikan tombol saat lagu selesai.
+      audio.addEventListener("ended", () => {
+        button.textContent = "▶";
+      });
+
     });
 
-    // Form komentar menggunakan mailto. Pengiriman langsung tanpa aplikasi email
-    // memerlukan backend atau layanan formulir.
+
+    // FORM KOMENTAR
+    // Menggunakan mailto untuk membuka aplikasi email.
     document.getElementById("commentForm").addEventListener("submit", event => {
+
       event.preventDefault();
+
       const nama = document.getElementById("nama").value.trim();
       const email = document.getElementById("email").value.trim();
       const pesan = document.getElementById("pesan").value.trim();
-      const tujuan = "aepsaipurohman@gmail.com"; // Pastikan alamat email ini benar.
-      const subject = encodeURIComponent("Komentar dari website About Me");
-      const body = encodeURIComponent(`Nama: ${nama}\nEmail: ${email}\n\nKomentar:\n${pesan}`);
-      window.location.href = `mailto:${tujuan}?subject=${subject}&body=${body}`;
+
+      const tujuan = "aepsaipurohman@gmail.com";
+
+      const subject = encodeURIComponent(
+        "Komentar dari website About Me"
+      );
+
+      const body = encodeURIComponent(
+        `Nama: ${nama}\nEmail: ${email}\n\nKomentar:\n${pesan}`
+      );
+
+      window.location.href =
+        `mailto:${tujuan}?subject=${subject}&body=${body}`;
+
     });
+
   </script>
+
 </body>
 </html>
